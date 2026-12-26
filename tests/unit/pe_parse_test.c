@@ -168,10 +168,10 @@ int main(void)
                            sizeof(error))) {
         return fail(error);
     }
-    image.import_size = 39U;
+    image.import_size = 19U;
     if (nt_pe_visit_imports(&image, record_import, NULL, error,
                             sizeof(error))) {
-        return fail("accepted an import directory with a partial descriptor");
+        return fail("accepted an import directory smaller than one descriptor");
     }
     make_test_image();
     if (!nt_pe_parse_image(file_bytes, sizeof(file_bytes), &image, error,

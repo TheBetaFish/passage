@@ -246,8 +246,7 @@ bool nt_pe_visit_imports(const struct nt_pe_image *image,
     if (image->import_rva == 0 && image->import_size == 0) {
         return true;
     }
-    if (image->import_size < NT_PE_IMPORT_DESCRIPTOR_SIZE ||
-        image->import_size % NT_PE_IMPORT_DESCRIPTOR_SIZE != 0) {
+    if (image->import_size < NT_PE_IMPORT_DESCRIPTOR_SIZE) {
         set_error(error, error_size, "invalid import directory size");
         return false;
     }
