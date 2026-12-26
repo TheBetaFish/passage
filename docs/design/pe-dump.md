@@ -15,6 +15,14 @@ nonzero exit status.
 The parser accepts only AMD64 PE32+ images. Import entries are reported by
 name or ordinal; no Windows APIs or external PE libraries are used.
 
+Build and run the unit tests with:
+
+```sh
+cmake -S . -B /tmp/ntcompat-build -DNTCOMPAT_ENABLE_SANITIZERS=ON
+cmake --build /tmp/ntcompat-build
+ctest --test-dir /tmp/ntcompat-build --output-on-failure
+```
+
 Reference: Microsoft Learn, “PE Format,” sections “The MS-DOS Stub,”
 “COFF File Header (Object and Image),” “Optional Header (Image Only),”
 “Section Table (Section Headers),” and “The .idata Section.”
