@@ -1,6 +1,6 @@
 # Milestones
 
-- [ ] M0: `pe-dump` parses PE32+ files and prints headers, sections, and the
+- [x] M0: `pe-dump` parses PE32+ files and prints headers, sections, and the
   import table. It does not execute files.
 - [ ] M1: Map sections, apply base relocations, and resolve imports to aborting
   stubs.

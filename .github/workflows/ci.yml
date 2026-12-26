@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: 0BSD
+name: M0 checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MinGW-w64
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends gcc-mingw-w64-x86-64
+      - name: Check license headers
+        run: python3 scripts/check-license.py
+      - name: Configure with sanitizers and strict warnings
+        run: cmake -S . -B "${RUNNER_TEMP}/ntcompat-build" -DNTCOMPAT_ENABLE_SANITIZERS=ON
+      - name: Build
+        run: cmake --build "${RUNNER_TEMP}/ntcompat-build" --parallel
+      - name: Run unit tests
+        run: ctest --test-dir "${RUNNER_TEMP}/ntcompat-build" --output-on-failure
+      - name: Build and inspect real PE32+ sample
+        run: scripts/test-pe-dump.sh "${RUNNER_TEMP}/ntcompat-build/pe-dump"
